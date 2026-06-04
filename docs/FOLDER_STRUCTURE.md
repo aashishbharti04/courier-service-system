@@ -17,7 +17,8 @@ courier-service-system/
 │   ├── DATABASE.md               # Data model + "API" (public functions)
 │   ├── DEPLOYMENT.md
 │   ├── DEVELOPMENT.md
-│   └── screenshots/              # Place UI screenshots here
+│   ├── generate_screenshots.py   # Renders the UI to docs/screenshots/*.svg
+│   └── screenshots/              # Generated UI screenshots (SVG)
 │
 ├── legacy/                       # Original Class XII scripts (preserved as-is)
 │   ├── A_COURIER_SERVICE_SYSTEM.py

@@ -173,14 +173,18 @@ class UI:
     def confirm(self, label: str, *, default: bool = False) -> bool:
         return Confirm.ask(f"[prompt]{label}[/]", console=self.console, default=default)
 
-    def menu(self, title: str, options: Sequence[tuple[str, str]]) -> str:
-        """Render a numbered menu and return the user's raw choice."""
+    def render_menu(self, title: str, options: Sequence[tuple[str, str]]) -> None:
+        """Render a numbered menu panel (no input)."""
         table = Table(show_header=False, box=None, padding=(0, 2))
         table.add_column(justify="right", style="key", no_wrap=True)
         table.add_column(style="title")
         for key, label in options:
             table.add_row(key, label)
         self.console.print(Panel(table, title=f"[accent]{title}[/]", border_style="accent"))
+
+    def menu(self, title: str, options: Sequence[tuple[str, str]]) -> str:
+        """Render a numbered menu and return the user's raw choice."""
+        self.render_menu(title, options)
         return self.ask("Choose an option")
 
     # -- domain tables -------------------------------------------------------

@@ -59,15 +59,35 @@ What changed at a glance:
 
 ## 🖼️ Screenshots
 
-> Terminal recordings/screenshots live in [`docs/screenshots/`](docs/screenshots/).
-> Generate your own by running the app (see [Usage](#-usage)).
+> Rendered straight from the real terminal UI. Regenerate anytime with
+> `python docs/generate_screenshots.py`.
 
-| Main menu | Billing rates | Agents by city |
-| --- | --- | --- |
-| _add `docs/screenshots/menu.png`_ | _add `docs/screenshots/billing.png`_ | _add `docs/screenshots/agents.png`_ |
+<div align="center">
+
+**Main menu** _(dark theme)_
+
+<img src="docs/screenshots/menu.svg" alt="Batman Courier Service main menu in the terminal" width="660">
+
+**Placing & viewing courier orders**
+
+<img src="docs/screenshots/orders.svg" alt="Courier orders rendered as a rich table" width="780">
+
+</div>
+
+| Billing rates | Courier agents by city |
+| :---: | :---: |
+| <img src="docs/screenshots/billing.svg" alt="Billing rate table" width="300"> | <img src="docs/screenshots/agents.svg" alt="Courier agents in a city" width="380"> |
+
+<div align="center">
+
+**Footer shown on exit**
+
+<img src="docs/screenshots/footer.svg" alt="Footer with contact and social links" width="660">
+
+</div>
 
 <details>
-<summary>Example output (billing rates)</summary>
+<summary>Plain-text example (billing rates)</summary>
 
 ```text
        Billing Rates
