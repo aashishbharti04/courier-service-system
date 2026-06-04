@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "courier-service-system"
+version = "2.0.0"
+description = "A secure, modern terminal-based courier management system (register, ship, bill, and track) with a premium themed CLI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Aashish Bharti", email = "aashish@marketdoctorsonline.com" }]
+keywords = ["courier", "logistics", "cli", "tui", "mysql", "sqlite", "shipping", "rich"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+# Required only when DB_BACKEND=mysql (the original backend). SQLite needs no extra deps.
+mysql = ["mysql-connector-python>=8.0.0"]
+# Loads variables from a .env file automatically; the app also works without it.
+dotenv = ["python-dotenv>=1.0.0"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4.0",
+    "black>=24.0.0",
+    "mypy>=1.8.0",
+    "build>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/aashishbharti04/courier-service-system"
+Repository = "https://github.com/aashishbharti04/courier-service-system"
+Issues = "https://github.com/aashishbharti04/courier-service-system/issues"
+Changelog = "https://github.com/aashishbharti04/courier-service-system/blob/main/CHANGELOG.md"
+
+[project.scripts]
+courier-service = "courier_service.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+courier_service = ["data/*.sql"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+extend-exclude = "legacy/"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests"]
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+# RUF001/002/003: this CLI intentionally renders Unicode glyphs (₹, ℹ, ✓, –).
+ignore = ["B008", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["courier_service"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+pythonpath = ["src"]

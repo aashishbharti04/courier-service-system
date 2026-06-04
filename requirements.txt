@@ -1,0 +1,13 @@
+# Runtime dependencies for the Courier Service System.
+# For development tooling (pytest, ruff, black, mypy) install the extras:
+#   pip install -e ".[dev]"
+
+# Premium terminal UI (tables, panels, themes, spinners). Required.
+rich>=13.0.0
+
+# Optional: only needed when DB_BACKEND=mysql (the original backend).
+# SQLite mode (DB_BACKEND=sqlite, the default for demos/CI) needs nothing extra.
+mysql-connector-python>=8.0.0 ; python_version < "3.13"
+
+# Optional: auto-loads a local .env file. The app also reads real env vars.
+python-dotenv>=1.0.0
